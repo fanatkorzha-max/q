@@ -1,0 +1,39 @@
+# Описание проекта для XcodeGen: из этого файла собирается проект Xcode.
+name: TabloPult
+options:
+  bundleIdPrefix: ru.tablo
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  TabloPult:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    settings:
+      base:
+        # ВАЖНО: замените на свой уникальный идентификатор, например ru.vashaorg.pult
+        PRODUCT_BUNDLE_IDENTIFIER: ru.tablo.pult
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        INFOPLIST_FILE: Sources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Пульт табло
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        ITSAppUsesNonExemptEncryption: false
+        NSLocalNetworkUsageDescription: Приложению нужен доступ к локальной сети, чтобы подключаться к серверу табло.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoadsInWebContent: true
